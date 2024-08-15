@@ -5,7 +5,7 @@ This repository contains a docker file to build a docker image to run Apache Hiv
 
 ## Current Version
 * Apache Hive (trunk version)
-* Apache Tez 0.5.0
+* Apache Tez 0.5.2
 * Apache Hadoop 2.5.0
 * PostgreSQL 9.3 (Hive metastore backend)
 

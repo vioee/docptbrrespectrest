@@ -1,4 +1,4 @@
-FROM prasanthj/docker-tez:latest
+FROM prasanthj/docker-tez:tez-0.5.2
 MAINTAINER Prasanth Jayachandran
 
 # to configure postgres as hive metastore backend
@@ -17,12 +17,13 @@ RUN /etc/init.d/postgresql start &&\
 USER root
             
 # clone and compile hive
+ENV HIVE_VERSION 0.15.0-SNAPSHOT
 RUN cd /usr/local && git clone https://github.com/apache/hive.git
 RUN cd /usr/local/hive && /usr/local/maven/bin/mvn clean install -DskipTests -Phadoop-2,dist
-RUN mkdir /usr/local/hive-dist && tar -xf /usr/local/hive/packaging/target/apache-hive-0.15.0-SNAPSHOT-bin.tar.gz -C /usr/local/hive-dist
+RUN mkdir /usr/local/hive-dist && tar -xf /usr/local/hive/packaging/target/apache-hive-${HIVE_VERSION}-bin.tar.gz -C /usr/local/hive-dist
 
 # set hive environment
-ENV HIVE_HOME /usr/local/hive-dist/apache-hive-0.15.0-SNAPSHOT-bin
+ENV HIVE_HOME /usr/local/hive-dist/apache-hive-${HIVE_VERSION}-bin
 ENV HIVE_CONF $HIVE_HOME/conf
 ENV PATH $HIVE_HOME/bin:$PATH
 
