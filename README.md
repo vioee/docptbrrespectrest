@@ -3,7 +3,7 @@ Docker image to run Apache Hive on Tez
 
 This repository contains a docker file to build a docker image to run Apache Hive on Tez. This docker file depends on my other repos containing [docker-tez] and [docker-hadoop] base images.
 
-## Current Version
+# kibana
 * Apache Hive (trunk version)
 * Apache Tez 0.5.2
 * Apache Hadoop 2.5.0
@@ -32,8 +32,8 @@ You can either pull the image that is already pre-built from Docker hub or build
 
 If you do not want to pull the image from Docker hub, you can build it locally using the following steps
 * To build the hive-on-tez docker image locally from Dockerfile, first checkout source using
-`git clone https://github.com/prasanthj/docker-hive-on-tez.git`
-* Change to docker-hive-on-tez directory `cd docker-hive-on-tez`
+`git clone https://github.com/prasanthj/kibana.git`
+* Change to kibana directory `cd kibana`
 
 > docker --tls build  -t prasanthj/hive-on-tez .
 
